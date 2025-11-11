@@ -1,0 +1,144 @@
+services:
+  user_db:
+    image: postgres:latest
+    container_name: postgres-user
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    restart: unless-stopped
+    ports:
+      - ${POSTGRES_PORT}:5432
+    volumes:
+      - postgres_user_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  product_db:
+    image: postgres:latest
+    container_name: postgres-product
+    environment:
+      POSTGRES_USER: ${POSTGRES_PRODUCT_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PRODUCT_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_PRODUCT_DB}
+    restart: unless-stopped
+    ports:
+      - ${POSTGRES_PRODUCT_PORT}:5432
+    volumes:
+      - postgres_product_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U ${POSTGRES_PRODUCT_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  transaction_db:
+    image: postgres:latest
+    container_name: postgres-transaction
+    environment:
+      POSTGRES_USER: ${POSTGRES_TRANSACTION_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_TRANSACTION_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_TRANSACTION_DB}
+    restart: unless-stopped
+    ports:
+      - ${POSTGRES_TRANSACTION_PORT}:5432
+    volumes:
+      - postgres_transaction_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U ${POSTGRES_TRANSACTION_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    
+  merchant_db:
+    image: postgres:latest
+    container_name: postgres-merchant
+    environment:
+      POSTGRES_USER: ${POSTGRES_MERCHANT_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_MERCHANT_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_MERCHANT_DB}
+    restart: unless-stopped
+    ports:
+      - ${POSTGRES_MERCHANT_PORT}:5432
+    volumes:
+      - postgres_merchant_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U ${POSTGRES_MERCHANT_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  notification_db:
+    image: postgres:latest
+    container_name: postgres-notification
+    environment:
+      POSTGRES_USER: ${POSTGRES_NOTIFICATION_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_NOTIFICATION_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_NOTIFICATION_DB}
+    restart: unless-stopped
+    ports:
+      - ${POSTGRES_NOTIFICATION_PORT}:5432
+    volumes:
+      - postgres_notification_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U ${POSTGRES_NOTIFICATION_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  warehouse_db:
+    image: postgres:latest
+    container_name: postgres-warehouse
+    environment:
+      POSTGRES_USER: ${POSTGRES_WAREHOUSE_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_WAREHOUSE_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_WAREHOUSE_DB}
+    restart: unless-stopped
+    ports:
+      - "5437:5432"
+    volumes:
+      - postgres_warehouse_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U ${POSTGRES_WAREHOUSE_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:latest
+    container_name: warehouse_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  rabbitmq:
+    image: rabbitmq:4.2-management
+    container_name: warehouse_rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports:
+      - ${RABBITMQ_PORT}:5672
+      - ${RABBITMQ_MANAGEMENT_PORT}:15672
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  postgres_user_data:
+  postgres_product_data:
+  postgres_transaction_data:
+  postgres_merchant_data:
+  postgres_notification_data:
+  postgres_warehouse_data:

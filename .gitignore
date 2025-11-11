@@ -1,0 +1,44 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+
+# Build output
+bin/
+build/
+dist/
+out/
+
+# Dependency directories (for vendoring)
+vendor/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.cache
+*.out
+*.swp
+*.swo
+
+# IDE and editor configs
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+.envrc
+
+# Coverage and profiling
+coverage.out
+*.prof
